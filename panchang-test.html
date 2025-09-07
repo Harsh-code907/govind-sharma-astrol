@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>पंचांग टेस्ट - सोनीपत, हरियाणा</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #902500;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        .result-container {
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .panchang-item {
+            margin-bottom: 10px;
+            display: grid;
+            grid-template-columns: 150px 1fr;
+        }
+        .label {
+            font-weight: bold;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .controls {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Panchang Calculation Test</h1>
+    <p>This page tests the pure calculation-based Panchang implementation for Sonipat, Haryana.</p>
+
+    <div class="controls">
+        <button id="calculate">Calculate Today's Panchang</button>
+        <button id="clearCache">Clear Cache</button>
+        <button id="testSept2025">Test September 7, 2025</button>
+    </div>
+
+    <div class="result-container">
+        <h2>Panchang Results</h2>
+        <div id="results">
+            <p>Click "Calculate" to see results...</p>
+        </div>
+    </div>
+
+    <div class="reference-date">
+        <h3>Reference Values for September 7, 2025</h3>
+        <p>Tithi: पंचमी | Nakshatra: उत्तराफाल्गुनी | Yoga: आयुष्मान | Karana: तैतिल</p>
+        <p>Sunrise: 06:08 | Sunset: 18:32</p>
+    </div>
+
+    <script src="panchang-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up buttons
+            document.getElementById('calculate').addEventListener('click', async function() {
+                calculateAndDisplay();
+            });
+            
+            document.getElementById('clearCache').addEventListener('click', function() {
+                clearPanchangCache();
+                alert('Panchang cache cleared');
+            });
+            
+            document.getElementById('testSept2025').addEventListener('click', function() {
+                testSpecificDate();
+            });
+            
+            // Initial calculation
+            calculateAndDisplay();
+        });
+        
+        async function calculateAndDisplay() {
+            try {
+                const resultsDiv = document.getElementById('results');
+                resultsDiv.innerHTML = '<p>Calculating...</p>';
+                
+                // Try using the full panchang-api.js implementation
+                try {
+                    const data = await fetchPanchangData();
+                    displayResults(data, "Using full implementation from panchang-api.js");
+                } catch (mainError) {
+                    console.error("Error using main implementation:", mainError);
+                    
+                    // If that fails, use our simple test calculator
+                    try {
+                        const testData = testCalculatePanchang();
+                        const simplifiedData = {
+                            tithi: testData.tithi,
+                            nakshatra: testData.nakshatra,
+                            yoga: testData.yoga,
+                            karana: testData.karana,
+                            sunrise: testData.sunrise,
+                            sunset: testData.sunset,
+                            moonrise: "N/A (test calculator)",
+                            rahuKaal: "N/A (test calculator)",
+                            gulikaKaal: "N/A (test calculator)"
+                        };
+                        
+                        displayResults(simplifiedData, "Using simple test calculator (fallback)");
+                    } catch (fallbackError) {
+                        throw new Error(`Both implementations failed. Main error: ${mainError.message}, Fallback error: ${fallbackError.message}`);
+                    }
+                }
+            } catch (error) {
+                document.getElementById('results').innerHTML = `
+                    <p>Error: ${error.message}</p>
+                    <pre>${error.stack}</pre>
+                `;
+            }
+        }
+        
+        function displayResults(data, sourceMessage) {
+            const resultsDiv = document.getElementById('results');
+            const now = new Date();
+            
+            const html = `
+                <div class="panchang-date">Date: ${now.toLocaleDateString()}</div>
+                ${sourceMessage ? `<div style="color: #777; margin-bottom: 10px;">${sourceMessage}</div>` : ''}
+                <div class="panchang-item"><span class="label">Tithi:</span> <span>${data.tithi}</span></div>
+                <div class="panchang-item"><span class="label">Nakshatra:</span> <span>${data.nakshatra}</span></div>
+                <div class="panchang-item"><span class="label">Yoga:</span> <span>${data.yoga}</span></div>
+                <div class="panchang-item"><span class="label">Karana:</span> <span>${data.karana}</span></div>
+                <div class="panchang-item"><span class="label">Sunrise:</span> <span>${data.sunrise}</span></div>
+                <div class="panchang-item"><span class="label">Sunset:</span> <span>${data.sunset}</span></div>
+                <div class="panchang-item"><span class="label">Moonrise:</span> <span>${data.moonrise}</span></div>
+                <div class="panchang-item"><span class="label">Rahu Kaal:</span> <span>${data.rahuKaal}</span></div>
+                <div class="panchang-item"><span class="label">Gulika Kaal:</span> <span>${data.gulikaKaal}</span></div>
+            `;
+            
+            resultsDiv.innerHTML = html;
+        }
+        
+        function clearPanchangCache() {
+            const keys = Object.keys(localStorage);
+            let cleared = 0;
+            
+            keys.forEach(key => {
+                if (key.startsWith('panchang_')) {
+                    localStorage.removeItem(key);
+                    localStorage.removeItem(`${key}_time`);
+                    cleared++;
+                }
+            });
+            
+            console.log(`Cleared ${cleared} cache items`);
+        }
+        
+        function testSpecificDate() {
+            try {
+                const resultsDiv = document.getElementById('results');
+                resultsDiv.innerHTML = '<p>Testing September 7, 2025...</p>';
+                
+                // Testing with the test calculator
+                const testDate = new Date(2025, 8, 7);
+                const testData = testCalculatePanchang(testDate);
+                
+                // Format the data
+                const formattedData = {
+                    tithi: testData.tithi,
+                    nakshatra: testData.nakshatra,
+                    yoga: testData.yoga,
+                    karana: testData.karana,
+                    sunrise: testData.sunrise,
+                    sunset: testData.sunset,
+                    moonrise: "N/A (test calculator)",
+                    rahuKaal: "N/A (test calculator)",
+                    gulikaKaal: "N/A (test calculator)"
+                };
+                
+                // Add a header indicating test date
+                const testDateHeader = document.createElement('div');
+                testDateHeader.innerHTML = '<strong>TEST RESULTS FOR SEPTEMBER 7, 2025</strong>';
+                resultsDiv.innerHTML = '';
+                resultsDiv.appendChild(testDateHeader);
+                
+                displayResults(formattedData, "Using simple test calculator for September 7, 2025");
+                
+            } catch (error) {
+                document.getElementById('results').innerHTML = `
+                    <p>Error: ${error.message}</p>
+                    <pre>${error.stack}</pre>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

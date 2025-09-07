@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>पं. गोविंद शर्मा - ज्योतिष आचार्य | Vedic Astrologer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕉️</text></svg>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="om-symbol">🕉️</span>
+                <span class="nav-title">पं. गोविंद शर्मा</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">मुख्य</a>
+                <a href="#panchang" class="nav-link">पंचांग</a>
+                <a href="#about" class="nav-link">परिचय</a>
+                <a href="#services" class="nav-link">सेवाएं</a>
+                <a href="#testimonials" class="nav-link">अनुभव</a>
+                <a href="#contact" class="nav-link">संपर्क</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        🕉️ <span class="gradient-text">स्वागत है</span> 🕉️
+                    </h1>
+                    <h2 class="hero-subtitle">पं. गोविंद शर्मा</h2>
+                    <p class="hero-description">
+                        वैदिक ज्योतिषाचार्य एवं शिव मंदिर के मुख्य पुजारी
+                    </p>
+                    <p class="hero-description-en">
+                        Vedic Astrologer & Head Priest, Shiv Mandir, Bajana Khurd
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">20+</span>
+                            <span class="stat-label">वर्षों का अनुभव</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">5000+</span>
+                            <span class="stat-label">संतुष्ट श्रद्धालु</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">वैदिक विधि</span>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="tel:+918053875236" class="btn btn-primary">
+                            <i class="fas fa-phone"></i>
+                            अभी कॉल करें
+                        </a>
+                        <a href="#panchang" class="btn btn-secondary">
+                            आज का पंचांग
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-container">
+                        <div class="mystical-bg"></div>
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=face" alt="पं. गोविंद शर्मा" class="priest-image">
+                        <div class="floating-elements">
+                            <span class="floating-om">🕉️</span>
+                            <span class="floating-star">⭐</span>
+                            <span class="floating-moon">🌙</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-waves">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Panchang Section -->
+    <section id="panchang" class="panchang">
+        <div class="container">
+            <h2 class="section-title">आज का पंचांग</h2>
+            <div class="panchang-card">
+                <div class="panchang-header">
+                    <div class="date-info">
+                        <h3 id="current-date">Loading...</h3>
+                        <p id="hindi-date">विक्रम संवत्</p>
+                    </div>
+                    <div class="weather-info" id="weather-info">
+                        <i class="fas fa-sun"></i>
+                        <span>Loading...</span>
+                    </div>
+                    <div class="api-status" id="apiStatus">
+                        <span class="status-indicator"></span>
+                        <span class="status-text">API लोड हो रहा है...</span>
+                    </div>
+                </div>
+                <div class="panchang-grid">
+                    <div class="panchang-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span class="label">तिथि</span>
+                        <span class="value" id="tithi">Loading...</span>
+                    </div>
+                    <div class="panchang-item">
+                        <i class="fas fa-star"></i>
+                        <span class="label">नक्षत्र</span>
+                        <span class="value" id="nakshatra">Loading...</span>
+                    </div>
+                    <div class="panchang-item">
+                        <i class="fas fa-yin-yang"></i>
+                        <span class="label">योग</span>
+                        <span class="value" id="yoga">Loading...</span>
+                    </div>
+                    <div class="panchang-item">
+                        <i class="fas fa-clock"></i>
+                        <span class="label">करण</span>
+                        <span class="value" id="karana">Loading...</span>
+                    </div>
+                    <div class="panchang-item">
+                        <i class="fas fa-sun"></i>
+                        <span class="label">सूर्योदय</span>
+                        <span class="value" id="sunrise">Loading...</span>
+                    </div>
+                    <div class="panchang-item">
+                        <i class="fas fa-moon"></i>
+                        <span class="label">सूर्यास्त</span>
+                        <span class="value" id="sunset">Loading...</span>
+                    </div>
+                    <div class="panchang-item">
+                        <i class="fas fa-clock"></i>
+                        <span class="label">राहु काल</span>
+                        <span class="value" id="rahu-kaal">Loading...</span>
+                    </div>
+                    <div class="panchang-item">
+                        <i class="fas fa-moon"></i>
+                        <span class="label">चंद्रोदय</span>
+                        <span class="value" id="moonrise">Loading...</span>
+                    </div>
+                    <div class="panchang-item">
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="label">गुलिक काल</span>
+                        <span class="value" id="gulika-kaal">Loading...</span>
+                    </div>
+                </div>
+                <div class="auspicious-time">
+                    <h4>शुभ मुहूर्त</h4>
+                    <div class="time-slots">
+                        <span class="time-slot" id="morning-muhurat">Loading...</span>
+                        <span class="time-slot" id="evening-muhurat">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">मेरे बारे में</h2>
+                    <p class="about-description">
+                        मैं पंडित गोविंद शर्मा हूं, पिछले 20 वर्षों से ज्योतिष विद्या और धार्मिक सेवा में संलग्न हूं। 
+                        शिव मंदिर बजाना खुर्द में पुजारी के रूप में सेवा करते हुए, मैंने हजारों लोगों को उनकी जीवन की 
+                        समस्याओं का समाधान प्रदान किया है।
+                    </p>
+                    <p class="about-description">
+                        मेरी विशेषता व्यक्तिगत कुंडली विश्लेषण, ग्रह-नक्षत्र के प्रभाव की व्याख्या, और उचित उपाय सुझाना है। 
+                        मैं वैदिक ज्योतिष के गहन अध्ययन के साथ-साथ व्यावहारिक अनुभव पर भी भरोसा करता हूं।
+                    </p>
+                    <div class="about-highlights">
+                        <div class="highlight">
+                            <i class="fas fa-temple"></i>
+                            <div>
+                                <h4>शिव मंदिर के पुजारी</h4>
+                                <p>बजाना खुर्द, सोनीपत</p>
+                            </div>
+                        </div>
+                        <div class="highlight">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <h4>ज्योतिष आचार्य</h4>
+                                <p>वैदिक ज्योतिष में स्नातकोत्तर</p>
+                            </div>
+                        </div>
+                        <div class="highlight">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <h4>20+ वर्षों का अनुभव</h4>
+                                <p>हजारों संतुष्ट श्रद्धालु</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-frame">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&h=600&fit=crop&crop=face" alt="पं. गोविंद शर्मा">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">हमारी सेवाएं</h2>
+            <p class="section-subtitle">20 वर्षों के अनुभव के साथ, हम आपको निम्नलिखित ज्योतिषीय सेवाएं प्रदान करते हैं</p>
+            <div class="services-grid">
+                <div class="service-card" onclick="openServiceModal('kundali')">
+                    <div class="service-icon">
+                        <i class="fas fa-scroll"></i>
+                    </div>
+                    <h3>कुंडली विश्लेषण</h3>
+                    <p>जन्म कुंडली का विस्तृत विश्लेषण और भविष्य की भविष्यवाणी</p>
+                    <a href="#contact" class="service-link">विस्तार से जानें</a>
+                </div>
+                <div class="service-card" onclick="openServiceModal('marriage')">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>विवाह मिलान</h3>
+                    <p>गुण मिलान और वैवाहिक जीवन की संगतता की जांच</p>
+                    <a href="#contact" class="service-link">विस्तार से जानें</a>
+                </div>
+                <div class="service-card" onclick="openServiceModal('vastu')">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>वास्तु सलाह</h3>
+                    <p>घर और कार्यालय के लिए वास्तु शास्त्र के अनुसार सलाह</p>
+                    <a href="#contact" class="service-link">विस्तार से जानें</a>
+                </div>
+                <div class="service-card" onclick="openServiceModal('gemstone')">
+                    <div class="service-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>रत्न सलाह</h3>
+                    <p>उपयुक्त रत्न चुनने और धारण करने की सलाह</p>
+                    <a href="#contact" class="service-link">विस्तार से जानें</a>
+                </div>
+                <div class="service-card" onclick="openServiceModal('palmistry')">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-paper"></i>
+                    </div>
+                    <h3>हस्तरेखा विज्ञान</h3>
+                    <p>हथेली की रेखाओं के माध्यम से भविष्य की जानकारी</p>
+                    <a href="#contact" class="service-link">विस्तार से जानें</a>
+                </div>
+                <div class="service-card" onclick="openServiceModal('havan')">
+                    <div class="service-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>हवन पूजा</h3>
+                    <p>विशेष हवन और यज्ञ की व्यवस्था समस्याओं के निवारण हेतु</p>
+                    <a href="#contact" class="service-link">विस्तार से जानें</a>
+                </div>
+                <div class="service-card" onclick="openServiceModal('path')">
+                    <div class="service-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>धार्मिक पाठ</h3>
+                    <p>सुंदरकांड, हनुमान चालीसा, गीता पाठ और अन्य धार्मिक पाठ</p>
+                    <a href="#contact" class="service-link">विस्तार से जानें</a>
+                </div>
+                <div class="service-card" onclick="openServiceModal('puja')">
+                    <div class="service-icon">
+                        <i class="fas fa-hands-praying"></i>
+                    </div>
+                    <h3>विशेष पूजा</h3>
+                    <p>गणेश पूजा, शिव पूजा, दुर्गा पूजा और त्योहारी पूजा की व्यवस्था</p>
+                    <a href="#contact" class="service-link">विस्तार से जानें</a>
+                </div>
+                <div class="service-card" onclick="openServiceModal('naming')">
+                    <div class="service-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3>नाम संस्कार</h3>
+                    <p>नवजात शिशु के लिए ज्योतिष के अनुसार शुभ नाम का चुनाव</p>
+                    <a href="#contact" class="service-link">विस्तार से जानें</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">श्रद्धालुओं के अनुभव</h2>
+            <p class="section-subtitle">हमारे संतुष्ट श्रद्धालु क्या कहते हैं</p>
+            <div class="testimonials-slider">
+                <div class="testimonial-card active">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"पंडित गोविंद शर्मा जी की सलाह से मेरे व्यापार में बहुत उन्नति हुई है। उनकी भविष्यवाणियां एकदम सटीक हैं।"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">राज</div>
+                            <div>
+                                <h4>राजेश कुमार</h4>
+                                <span>दिल्ली • कुंडली विश्लेषण</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"विवाह में देरी की समस्या थी। पंडित जी के उपाय करने के बाद 6 महीने में ही शादी हो गई।"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">प्री</div>
+                            <div>
+                                <h4>प्रिया शर्मा</h4>
+                                <span>गुड़गांव • विवाह मिलान</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"बच्चों की पढ़ाई में समस्या थी। पंडित जी के सुझाए गए उपाय से बहुत लाभ हुआ है।"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">अम</div>
+                            <div>
+                                <h4>अमित गुप्ता</h4>
+                                <span>सोनीपत • ग्रह शांति उपाय</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"स्वास्थ्य संबंधी परेशानी थी। पंडित जी के बताए गए रत्न धारण करने से काफी आराम मिला।"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">सु</div>
+                            <div>
+                                <h4>सुनीता देवी</h4>
+                                <span>पानीपत • रत्न सलाह</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"घर में वास्तु दोष की समस्या थी। पंडित जी के वास्तु उपाय से घर में शांति आई है।"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">वि</div>
+                            <div>
+                                <h4>विकास शर्मा</h4>
+                                <span>रोहतक • वास्तु सलाह</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"नौकरी में समस्या आ रही थी। पंडित जी के हवन और उपाय से नई नौकरी मिल गई।"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">रो</div>
+                            <div>
+                                <h4>रोहित कुमार</h4>
+                                <span>गुड़गांव • हवन पूजा</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"बेटे के नाम संस्कार के लिए गए थे। पंडित जी ने बहुत सुंदर नाम सुझाया और पूरी विधि बताई।"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">मी</div>
+                            <div>
+                                <h4>मीरा गुप्ता</h4>
+                                <span>सोनीपत • नाम संस्कार</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"पारिवारिक कलह की समस्या थी। पंडित जी के सुंदरकांड पाठ से घर में सुख शांति आई।"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">सं</div>
+                            <div>
+                                <h4>संजय वर्मा</h4>
+                                <span>पानीपत • धार्मिक पाठ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-nav">
+                <button class="nav-btn prev-btn" onclick="changeTestimonial(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="nav-btn next-btn" onclick="changeTestimonial(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">संपर्क करें</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <i class="fas fa-phone"></i>
+                        <h3>फोन</h3>
+                        <p>+91 8053875236</p>
+                        <span>सुबह 6:00 से रात 9:00 बजे तक</span>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>पता</h3>
+                        <p>शिव मंदिर, VPO बजाना खुर्द</p>
+                        <span>तहसील गनौर, जिला सोनीपत (हरियाणा) - 131102</span>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>समय</h3>
+                        <p>सोमवार - शनिवार: 6:00 AM - 9:00 PM</p>
+                        <span>रविवार: 6:00 AM - 7:00 PM</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>तुरंत परामर्श के लिए संदेश भेजें</h3>
+                    <form id="consultation-form">
+                        <div class="form-group">
+                            <label for="name">नाम *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mobile">मोबाइल नंबर *</label>
+                            <input type="tel" id="mobile" name="mobile" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="birthdate">जन्म तिथि और समय</label>
+                            <input type="datetime-local" id="birthdate" name="birthdate">
+                        </div>
+                        <div class="form-group">
+                            <label for="problem">आपकी समस्या *</label>
+                            <textarea id="problem" name="problem" rows="4" placeholder="विस्तार से बताएं" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">परामर्श के लिए भेजें</button>
+                    </form>
+                    <div class="quick-call">
+                        <p>या तुरंत बात करने के लिए</p>
+                        <a href="tel:+918053875236" class="btn btn-secondary">अभी कॉल करें</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Special Monday Section -->
+            <div class="special-monday">
+                <h3>🕉️ हर सोमवार विशेष दर्शन 🕉️</h3>
+                <p>शिव मंदिर बजाना खुर्द में प्रत्येक सोमवार को विशेष आरती और निःशुल्क ज्योतिषीय परामर्श</p>
+                <div class="monday-schedule">
+                    <div class="schedule-item">
+                        <span class="time">सुबह 6:00</span>
+                        <span class="activity">आरती</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="time">सुबह 7:00</span>
+                        <span class="activity">निःशुल्क परामर्श</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="time">शाम 7:00</span>
+                        <span class="activity">संध्या आरती</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>पं. गोविंद शर्मा</h3>
+                    <p>ज्योतिष आचार्य एवं शिव मंदिर के पुजारी</p>
+                    <p>20 वर्षों से ज्योतिष विद्या और धार्मिक सेवा में संलग्न</p>
+                </div>
+                <div class="footer-section">
+                    <h4>त्वरित संपर्क</h4>
+                    <p><i class="fas fa-phone"></i> +91 8053875236</p>
+                    <p><i class="fas fa-map-marker-alt"></i> बजाना खुर्द, सोनीपत</p>
+                </div>
+                <div class="footer-section">
+                    <h4>सेवा के घंटे</h4>
+                    <p>सोम - शनि: 6:00 AM - 9:00 PM</p>
+                    <p>रविवार: 6:00 AM - 7:00 PM</p>
+                    <p>आपातकाल में 24/7 उपलब्ध</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 पंडित गोविंद शर्मा। सभी अधिकार सुरक्षित।</p>
+                <p>🙏 हर ज्योतिषीय परामर्श गोपनीय और व्यक्तिगत है। ग्रहों की शांति के लिए उपाय करें और सुखी जीवन जिएं। 🙏</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">सेवा विवरण</h2>
+                <span class="close" onclick="closeServiceModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="modalContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="#contact" class="btn btn-primary" onclick="closeServiceModal()">
+                    <i class="fas fa-phone"></i>
+                    परामर्श के लिए संपर्क करें
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="panchang-api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
